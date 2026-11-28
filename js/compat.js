@@ -1,7 +1,7 @@
 /* Gerado por tv-app/samsung/tools/build.js -- não editar. */
 ;
 /* funções da TV, guardadas antes do core-js */
-var __ukNativos = [[JSON, "parse"], [String.prototype, "trim"], [String.prototype, "split"], [String.prototype, "replace"],
+var __ukNativos = [[JSON, "parse"], [JSON, "stringify"], [String.prototype, "trim"], [String.prototype, "split"], [String.prototype, "replace"],
   [String.prototype, "match"], [String.prototype, "search"], [RegExp.prototype, "exec"], [RegExp.prototype, "test"]]
   .map(function (p) { return [p[0], p[1], p[0][p[1]]]; });
 ;
