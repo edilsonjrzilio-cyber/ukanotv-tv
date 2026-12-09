@@ -151,21 +151,158 @@
     });
     var list = names.length > 1 ? names.slice(0, -1).join(", ") + " e " + names[names.length - 1] : names[0];
     var offline = navigator.onLine === false;
+    var buttons = [{
+      label: "Tentar de novo",
+      accent: true,
+      onSelect: function onSelect() {
+        catalogDialogOpen = false;
+        showBootOverlay("Carregando catálogo…");
+        finishLogin(SessionStore.loadCreds() || creds);
+      }
+    }];
+    // 07/12, igual a Roku: + "Escolher servidor" (com 2 ou mais) e "Sair da
+    // conta". Só com "Tentar de novo" a pessoa ficava sem saída quando o
+    // servidor guardado caiu.
+    if (choosableServers(creds).length >= 2) {
+      buttons.push({
+        label: "Escolher servidor",
+        onSelect: function onSelect() {
+          askServer(creds, missing);
+        }
+      });
+    }
+    buttons.push({
+      label: "Sair da conta",
+      onSelect: function onSelect() {
+        catalogDialogOpen = false;
+        logoutFromCatalog();
+      }
+    });
     ChoiceDialog.show({
       title: "O catálogo não carregou",
       message: (offline ? "A TV está sem internet. " : "") + "Não deu pra carregar " + list + "." + (offline ? "\nConfira o Wi-Fi ou o cabo e tente de novo." : "\nPode ser a internet ou o servidor da lista demorando. Tente de novo em instantes."),
-      buttons: [{
-        label: "Tentar de novo",
-        accent: true,
-        onSelect: function onSelect() {
-          catalogDialogOpen = false;
-          showBootOverlay("Carregando catálogo…");
-          finishLogin(SessionStore.loadCreds() || creds);
-        }
-      }],
+      buttons: buttons,
       focus: 0,
       back: 0
     });
+  }
+
+  // Item Reserva: reserva = true (painel desde 07/12); sessão guardada antes
+  // disso: sem endereço de servidor e nome "Reserva", "Reserva 2"...
+  function isReservaItem(s) {
+    if (s.reserva === true) return true;
+    if (s.reserva != null) return false;
+    return !s.server_url && String(s.label || "").trim().toLowerCase().indexOf("reserva") === 0;
+  }
+
+  // Servidores que dá pra escolher à mão: os do cliente, menos o Reserva
+  // (escolher à mão gastaria um teste; ele entra sozinho quando os outros
+  // caem).
+  function choosableServers(creds) {
+    if (!creds || !creds.resellerSlug || !creds.servers) return [];
+    return creds.servers.filter(function (s) {
+      return s && s.id && !isReservaItem(s);
+    });
+  }
+  function askServer(creds, missing) {
+    // Cabem 7 servidores + Voltar, igual a Roku.
+    var servers = choosableServers(creds).slice(0, 7);
+    var focus = 0;
+    for (var i = 0; i < servers.length; i++) {
+      if (servers[i].id !== creds.currentServerId) {
+        focus = i;
+        break;
+      }
+    }
+    var buttons = servers.map(function (s) {
+      var label = String(s.label || "").trim() || "Servidor";
+      if (s.id === creds.currentServerId) label += " (atual)";
+      return {
+        label: label,
+        onSelect: function onSelect() {
+          pickServer(creds, s, missing);
+        }
+      };
+    });
+    buttons.push({
+      label: "Voltar",
+      onSelect: function onSelect() {
+        askCatalogRetry(creds, missing);
+      }
+    });
+    ChoiceDialog.show({
+      title: "Escolher servidor",
+      message: "Escolha o servidor pra carregar o catálogo.",
+      buttons: buttons,
+      focus: focus,
+      back: buttons.length - 1
+    });
+  }
+
+  // Abre o servidor escolhido: o link guardado se responde aqui; senão o que
+  // o painel mandar (mesmo sem responder -- foi a escolha da pessoa); sem
+  // painel, o guardado assim mesmo.
+  function pickServer(creds, server, missing) {
+    catalogDialogOpen = false;
+    showBootOverlay("Trocando de servidor…");
+    var saved = savedServerCreds(creds, server);
+    var check = saved && saved.mode === "xtream" ? XtreamApi.xtreamAuthCheck(saved, true).then(function (h) {
+      return h === "ok";
+    }, function () {
+      return false;
+    }) : Promise.resolve(false);
+    check.then(function (ok) {
+      if (ok) return saved;
+      var auth = PanelApi.serverSwitchAuth(creds);
+      var timer;
+      var safety = new Promise(function (resolve) {
+        timer = setTimeout(function () {
+          resolve(null);
+        }, SERVER_SWITCH_TIMEOUT_MS);
+      });
+      var ask = PanelApi.switchServer(creds.resellerSlug, auth.username, auth.password, server.id, auth.mac).then(function (r) {
+        return r && r.m3u_url ? PanelApi.credsOnServer(creds, server.id, r) : null;
+      }, function () {
+        return null;
+      });
+      return Promise.race([ask, safety]).then(function (found) {
+        clearTimeout(timer);
+        return found || saved;
+      });
+    }).then(function (target) {
+      if (!sameSession(SessionStore.loadCreds(), creds)) return;
+      if (!target) {
+        hideBootOverlay();
+        askCatalogRetry(creds, missing);
+        return;
+      }
+      // Fica nele nas próximas aberturas; o "Continuar assistindo" era do
+      // servidor antigo.
+      SessionStore.saveCreds(target);
+      ContinueWatching.clearAll();
+      finishLogin(target);
+    });
+  }
+
+  // Sessão no link guardado do servidor (servers[].m3u_url, painel desde
+  // 07/12), ou null se ele não tem link (Reserva: o teste é gerado na hora;
+  // sessão guardada antes de 07/12).
+  function savedServerCreds(creds, server) {
+    if (!server || server.reserva === true || !server.m3u_url) return null;
+    return PanelApi.credsOnServer(creds, server.id, server);
+  }
+
+  // "Sair da conta" no erro do catálogo: igual o botão dos Ajustes.
+  function logoutFromCatalog() {
+    if (heartbeatTimer) {
+      clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+    SessionStore.clearCreds();
+    ContinueWatching.clearAll();
+    if (global.LoginScreen && LoginScreen.skipAutoMacOnce) LoginScreen.skipAutoMacOnce();
+    hideBootOverlay();
+    Router.go("login");
   }
   function enterHome() {
     Router.go("home");
@@ -254,6 +391,19 @@
     var others = creds.servers.filter(function (s) {
       return s && s.id && s.id !== creds.currentServerId;
     });
+    // 1º pelo link guardado de cada servidor, sem perguntar ao painel (07/12,
+    // igual a Roku: com o painel demorando, cada pergunta podia levar até 15 s
+    // e a pessoa ficava em "Procurando outro servidor…").
+    function trySaved(i) {
+      if (i >= others.length) return tryAt(0);
+      var candidate = savedServerCreds(creds, others[i]);
+      if (!candidate || candidate.mode !== "xtream") return trySaved(i + 1);
+      return XtreamApi.xtreamAuthCheck(candidate, true).then(function (health) {
+        return health === "ok" ? candidate : trySaved(i + 1);
+      }, function () {
+        return trySaved(i + 1);
+      });
+    }
     function tryAt(i) {
       if (i >= others.length) return Promise.resolve(null);
       var serverId = others[i].id;
@@ -282,7 +432,7 @@
         return code === "server_not_found" || code === "server_unavailable" ? tryAt(i + 1) : null;
       });
     }
-    return tryAt(0);
+    return trySaved(0);
   }
 
   // Grava igual a troca em Suas listas (servidor atual, conta/link e DNS
