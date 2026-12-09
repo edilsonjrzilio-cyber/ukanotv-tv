@@ -292,7 +292,10 @@
     return PanelApi.credsOnServer(creds, server.id, server);
   }
 
-  // "Sair da conta" no erro do catálogo: igual o botão dos Ajustes.
+  // "Sair da conta" no erro do catálogo. Diferente do Sair dos Ajustes, a
+  // entrada JÁ tenta pelo MAC no painel (09/12, cliente pelo MSX: saiu do
+  // erro e caiu em usuário e senha). Aqui a pessoa quer reconectar, e o
+  // login pelo MAC traz do painel os servidores atualizados.
   function logoutFromCatalog() {
     if (heartbeatTimer) {
       clearInterval(heartbeatTimer);
@@ -300,7 +303,6 @@
     }
     SessionStore.clearCreds();
     ContinueWatching.clearAll();
-    if (global.LoginScreen && LoginScreen.skipAutoMacOnce) LoginScreen.skipAutoMacOnce();
     hideBootOverlay();
     Router.go("login");
   }
