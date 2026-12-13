@@ -124,7 +124,7 @@
     // nenhum no foco), faltava o tingimento do meio. Ativo+focado ganha
     // borda BRANCA (antes sumia e o foco parecia ter desaparecido --
     // mesmo ajuste do Android).
-    ".cg-cat.sn-focused{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 35%,transparent);}" + "@supports not (background: color-mix(in srgb, red, blue)) { .cg-cat.sn-focused{background:rgba(225,29,72,0.35);} }" + ".cg-cat.active.sn-focused{border-color:#fff !important;background:var(--accent);}" + ".cg-card{position:relative;border-radius:14px;overflow:hidden;background:#111827;border:2px solid rgba(255,255,255,0.06);cursor:pointer;}" + ".cg-card.sn-focused{border:3px solid var(--accent);transform:scale(1.06);}" +
+    ".cg-cat.sn-focused{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 55%,transparent);}" + "@supports not (background: color-mix(in srgb, red, blue)) { .cg-cat.sn-focused{background:rgba(225,29,72,0.55);} }" + ".cg-cat.active.sn-focused{border-color:#fff !important;background:var(--accent);}" + ".cg-card{position:relative;border-radius:14px;overflow:hidden;background:#111827;border:2px solid rgba(255,255,255,0.06);cursor:pointer;}" + ".cg-card.sn-focused{border:5px solid var(--accent);transform:scale(1.06);}" +
     // height FIXO em px (não padding-top:150%) -- bug real confirmado ao
     // vivo: o "padding trick" (que funciona em CSS normal) colapsa pra
     // quase 0 de altura quando o elemento é filho de um grid item nesse
@@ -140,7 +140,7 @@
     // painel lá em cima, senão a capa fica levemente fora de proporção
     // (não quebra, só distorce um pouco) em relação à largura real da
     // coluna calculada em JS (ver colW em renderGrid()).
-    ".cg-card .cover-wrap{position:relative;width:100%;height:318px;background:#1a1f2b;}" + ".cg-card .cover{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;display:block;}" + ".cg-card .badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#000;font-size:13.5px;font-weight:900;padding:3px 8px;border-radius:20px;}" +
+    ".cg-card .cover-wrap{position:relative;width:100%;height:375px;background:#1a1f2b;}" + ".cg-card .cover{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;display:block;}" + ".cg-card .badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#000;font-size:13.5px;font-weight:900;padding:3px 8px;border-radius:20px;}" +
     // Coluna no canto oposto ao selo -- estrela de favorito + selos de
     // qualidade (4K/HDR/LEG) empilhados, igual MediaCard.kt. Antes só a
     // estrela existia; detectQualityTags() já era chamado em
@@ -172,7 +172,7 @@
     // Pedido explícito, confirmado ao vivo na TV: 12px/32px ficava ilegível
     // vendo do sofá. min-height recalculado pro mesmo invariante de 2
     // linhas sempre reservadas (15px * 1.3 de line-height * 2 linhas).
-    ".cg-card .cap{background:rgba(0,0,0,0.55);padding:8px 10px 0;border-bottom:8px solid transparent;color:#E2E8F0;font-size:20px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:52px;}";
+    ".cg-card .cap{background:rgba(0,0,0,0.55);padding:8px 10px 0;border-bottom:8px solid transparent;color:#E2E8F0;font-size:22px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:58px;}";
     document.head.appendChild(style);
   }
 
@@ -187,12 +187,13 @@
   // tecla de seta -- com 300 cards, isso é 300 cálculos de geometria por
   // tecla apertada, não só na entrada da tela.
   // 7 colunas (era 8) e legenda mais alta: letras maiores pedidas em 20/11
-  // ("letra pequena" na LG/Samsung). Cartão = capa 318 + legenda 68 + borda 4.
-  var COLS = 7,
+  // ("letra pequena" na LG/Samsung). 13/12: 6 colunas (pedido: grade pequena na LG).
+  // Cartão = capa 375 + legenda 74 + borda 4.
+  var COLS = 6,
     GAP = 14,
     PAD = 24,
-    COVER_H = 322,
-    CAP_H = 68,
+    COVER_H = 379,
+    CAP_H = 74,
     ROW_H = COVER_H + CAP_H + GAP;
   var BUFFER_ROWS = 2;
   function create(opts) {

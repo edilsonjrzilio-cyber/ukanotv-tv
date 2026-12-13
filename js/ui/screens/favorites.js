@@ -79,9 +79,9 @@
     items.forEach(function (fav, index) {
       var card = document.createElement("div");
       card.className = "focusable cg-card";
-      // 8 por linha com 14px entre eles (o que o grid fazia na LG).
-      card.style.width = "calc((100% - 98px) / 8)";
-      card.style.margin = "0 " + ((index + 1) % 8 === 0 ? "0" : "14px") + " 14px 0";
+      // 7 por linha com 14px entre eles (o que o grid faz na LG; 13/12: capas maiores).
+      card.style.width = "calc((100% - 84px) / 7)";
+      card.style.margin = "0 " + ((index + 1) % 7 === 0 ? "0" : "14px") + " 14px 0";
       // height fixo em px (não padding-top percentual) -- mesmo bug real
       // confirmado ao vivo e mesma correção de contentGrid.js: padding
       // percentual colapsa pra ~0 de altura quando o elemento é filho de
@@ -91,7 +91,7 @@
       // (240->300px) -- precisa acompanhar sempre que a largura do painel
       // ou #fav-grid mudar (mesmo valor de contentGrid.js/.cg-card
       // .cover-wrap, que usa a mesma largura de painel agora).
-      var coverH = state.activeKind === "live" ? "104px" : "276px";
+      var coverH = state.activeKind === "live" ? "140px" : "375px";
       // .fav-star fica DENTRO de .cover-wrap (não mais solta como filha
       // direta do card) -- contentGrid.js passou a ancorar selo/estrela/
       // progresso no .cover-wrap (pra acompanhar o pé da imagem, não o
@@ -168,7 +168,7 @@
       row.className = "focusable live-row fav-live-row";
       row.setAttribute("data-fav-id", String(fav.id));
       // Mesma altura das linhas do Ao vivo (ROW_H/ROW_GAP de live.js).
-      row.style.cssText = "height:84px;box-sizing:border-box;margin-bottom:6px;";
+      row.style.cssText = "height:102px;box-sizing:border-box;margin-bottom:6px;";
       row.innerHTML = '<div class="num">' + ChannelNumber.pad3(ChannelNumber.displayNumber(ch, index)) + "</div>" + '<div class="icon">' + (cover ? '<img src="' + cover + '" />' : (name.charAt(0) || "?").toUpperCase()) + "</div>" + '<div class="info"><div class="name">' + name + "</div>" + (ch && ch.group ? '<div class="group">' + ch.group + "</div>" : "") + "</div>" + '<button class="focusable heart" tabindex="-1" style="color:#EF4444;">' + Icon("heart-filled") + "</button>";
       row.addEventListener("sn:enter", function () {
         playLiveFavorite(fav);

@@ -105,7 +105,7 @@
       // .focusable.sn-focused (theme.css, também !important) desenhava
       // um anel de 3px por cima; TopBarIconButton do Android não tem
       // NENHUMA borda no foco, só o tingimento de fundo.
-      ".home-icon-btn.sn-focused{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent);border:none !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .home-icon-btn.sn-focused{background:rgba(225,29,72,0.25);} }" +
+      ".home-icon-btn.sn-focused{background:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);border:none !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .home-icon-btn.sn-focused{background:rgba(225,29,72,0.55);} }" +
       // height fixo em vez de aspect-ratio -- igual aos outros casos no
       // app, aspect-ratio só existe em Chromium 88+ e some em TVs LG
       // mais antigas; sem altura nenhuma definida, os 4 cards colapsavam
@@ -117,11 +117,11 @@
       // em TVs de tamanho físico diferente, a escala cuida disso sozinha.
       // Sem background aqui -- cada tile define o próprio degradê inline
       // (style=, ver tilesHtml acima), específico da sua cor.
-      ".home-tile{width:320px;height:348px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;}" + ".home-tile.sn-focused{border-width:3px;border-color:var(--tile-color) !important;}" + ".home-tile-icon{width:88px;height:88px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px;}" + ".home-tile-title{color:#fff;font-size:27.5px;font-weight:900;margin-top:20px;}" + ".home-tile-subtitle{color:#9AA2B1;font-size:18.5px;margin-top:5px;}" +
+      ".home-tile{width:320px;height:348px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;}" + ".home-tile.sn-focused{border-width:5px;border-color:var(--tile-color) !important;}" + ".home-tile-icon{width:88px;height:88px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px;}" + ".home-tile-title{color:#fff;font-size:27.5px;font-weight:900;margin-top:20px;}" + ".home-tile-subtitle{color:#9AA2B1;font-size:18.5px;margin-top:5px;}" +
       // withAlpha(accent,0.18) igual ReloadButton do Android -- mesmo
       // motivo/mesmo padrão color-mix()+@supports do botão de favoritos/
       // ajustes acima (era cinza neutro, não a cor do tema).
-      "#home-reload-btn.sn-focused{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);}" + "@supports not (background: color-mix(in srgb, red, blue)) { #home-reload-btn.sn-focused{background:rgba(225,29,72,0.18);} }";
+      "#home-reload-btn.sn-focused{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 55%,transparent);}" + "@supports not (background: color-mix(in srgb, red, blue)) { #home-reload-btn.sn-focused{background:rgba(225,29,72,0.55);} }";
       document.head.appendChild(style);
     }
     document.querySelector('.screen[data-screen="home"] .screen-bg').classList.add("home-tint");

@@ -73,7 +73,7 @@
       // quando focado, por cima de QUALQUER tint que o botão já tinha
       // parado -- zoom+ tingido ou coração vermelho). Antes ficava fundo
       // SÓLIDO + ícone preto, diferente do Android nos dois.
-      ".player-btn.sn-focused{background:color-mix(in srgb,var(--accent) 45%,transparent) !important;color:#fff !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .player-btn.sn-focused{background:rgba(225,29,72,0.45) !important;} }" +
+      ".player-btn.sn-focused{background:color-mix(in srgb,var(--accent) 60%,transparent) !important;color:#fff !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .player-btn.sn-focused{background:rgba(225,29,72,0.6) !important;} }" +
       // Zoom+ fica tingido na cor do tema mesmo sem foco (indica o
       // estado "mais forte" do ciclo), igual o Fullscreen com tint do
       // Android quando isZoomPlus -- sem isso não dava pra saber em qual

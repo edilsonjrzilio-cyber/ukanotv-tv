@@ -135,7 +135,7 @@ button, input { font-family: inherit; }
   transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
 }
 .focusable.sn-focused {
-  border: 3px solid var(--accent) !important;
+  border: 4px solid var(--accent) !important;
 }
 
 .row { display: flex; }

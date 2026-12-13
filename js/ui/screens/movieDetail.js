@@ -52,7 +52,7 @@
       // focado); antes esse botão não tinha estilo de foco PRÓPRIO
       // nenhum, só herdava o anel genérico de 3px sem nenhuma mudança de
       // fundo (foco quase imperceptível num botão tão pequeno).
-      style.textContent = ".md-fav-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid transparent;cursor:pointer;flex-shrink:0;}" + ".md-fav-btn.sn-focused{background:color-mix(in srgb,var(--accent) 35%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .md-fav-btn.sn-focused{background:rgba(225,29,72,0.35) !important;} }";
+      style.textContent = ".md-fav-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid transparent;cursor:pointer;flex-shrink:0;}" + ".md-fav-btn.sn-focused{background:color-mix(in srgb,var(--accent) 55%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .md-fav-btn.sn-focused{background:rgba(225,29,72,0.55) !important;} }";
       document.head.appendChild(style);
     }
     root.querySelector("#md-back").addEventListener("sn:enter", goBack);

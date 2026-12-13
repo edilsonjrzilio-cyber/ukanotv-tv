@@ -63,12 +63,12 @@
       // tab quando focado E NÃO ativo). Sem isso, a borda genérica
       // ".focusable.sn-focused" (theme.css) é a ÚNICA pista de foco --
       // perceptível, mas bem mais fraca que o destaque real do Android.
-      style.textContent = ".sd-episode-row.sn-focused{background:color-mix(in srgb,var(--accent) 22%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .sd-episode-row.sn-focused{background:rgba(225,29,72,0.22) !important;} }" + ".sd-season-tab.sn-focused:not(.active){border-color:var(--accent) !important;}" +
+      style.textContent = ".sd-episode-row.sn-focused{background:color-mix(in srgb,var(--accent) 55%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .sd-episode-row.sn-focused{background:rgba(225,29,72,0.55) !important;} }" + ".sd-season-tab.sn-focused:not(.active){border-color:var(--accent) !important;}" +
       // Mesma regra de .md-fav-btn (movieDetail.js) duplicada aqui --
       // esta tela pode montar sem a outra ter montado antes (igual
       // ensureCardStyles() em contentGrid.js/favorites.js), então não dá
       // pra depender do <style> do outro arquivo já existir.
-      ".md-fav-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid transparent;cursor:pointer;flex-shrink:0;}" + ".md-fav-btn.sn-focused{background:color-mix(in srgb,var(--accent) 35%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .md-fav-btn.sn-focused{background:rgba(225,29,72,0.35) !important;} }";
+      ".md-fav-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid transparent;cursor:pointer;flex-shrink:0;}" + ".md-fav-btn.sn-focused{background:color-mix(in srgb,var(--accent) 55%,transparent) !important;border-color:var(--accent) !important;}" + "@supports not (background: color-mix(in srgb, red, blue)) { .md-fav-btn.sn-focused{background:rgba(225,29,72,0.55) !important;} }";
       document.head.appendChild(style);
     }
     root.querySelector("#sd-back").addEventListener("sn:enter", goBack);
